@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guia de Apoio à Lei do Bem (Versão Completa) - FIEG</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* 1. CONFIGURAÇÃO GERAL E DE IMPRESSÃO */
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #e2e8f0; /* Fundo neutro */
+            font-family: 'Lato', sans-serif;
+            color: #333;
+            margin: 0;
+            padding: 0;
+        }
+
+        .document-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px; /* Espaço entre as páginas na visualização */
+            padding: 20px;
+        }
+
+        .a4-page {
+            width: 794px; /* Simula A4 @ 96dpi */
+            min-height: 1123px; /* Simula A4 @ 96dpi */
+            background: #fff;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            padding: 60px 50px;
+            position: relative;
+            overflow: hidden; /* Para elementos de fundo */
+        }
+
+        /* 2. TIPOGRAFIA E ESTILOS DE TEXTO */
+        h1, h2, h3, h4 {
+            font-family: 'Poppins', sans-serif;
+            color: #003366; /* Azul Corporativo FIEG */
+            font-weight: 700;
+            margin: 0;
+        }
+
+        h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        h2 {
+            font-size: 36px;
+            margin-top: 40px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #FDB913; /* Dourado FIEG */
+            padding-bottom: 10px;
+        }
+
+        h3 {
+            font-size: 28px;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            color: #1e4a7b; /* Azul mais escuro para subtítulos */
+        }
+
+        h4 {
+            font-size: 20px;
+            margin-top: 25px;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        p, li {
+            font-size: 16px; /* Tamanho de fonte ideal para leitura longa */
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        ul, ol {
+            padding-left: 30px;
+        }
+
+        li {
+            margin-bottom: 10px;
+        }
+
+        a {
+            color: #003366;
+            text-decoration: none;
+            font-weight: 700;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+
+        /* 3. ELEMENTOS DE LAYOUT (CAPA, SUMÁRIO, ETC.) */
+        
+        /* Estilos da Capa */
+        .cover-page {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background-size: cover;
+            background-position: center;
+            padding: 0; /* Remove padding para a imagem de fundo */
+        }
+
+        .cover-overlay {
+            background-color: rgba(0, 51, 102, 0.8);
+            color: #fff;
+            height: 100%;
+            width: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 50px;
+        }
+
+        .cover-overlay h1, .cover-overlay p {
+            color: #fff;
+        }
+
+        .cover-overlay .subtitle {
+            font-weight: 700;
+            color: #FDB913; /* Dourado */
+            font-size: 24px;
+        }
+
+        .cover-overlay h1 {
+            font-size: 70px;
+        }
+
+        /* Sumário (Table of Contents) */
+        .toc ul {
+            list-style: none;
+            padding-left: 0;
+            margin-top: 30px;
+        }
+
+        .toc li {
+            font-size: 18px;
+            margin-bottom: 20px;
+        }
+
+        .toc li a {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            font-size: 22px;
+        }
+
+        .toc li p {
+            font-size: 16px;
+            color: #475569;
+            margin-top: 5px;
+            margin-bottom: 0;
+            padding-left: 15px;
+            border-left: 3px solid #e2e8f0;
+        }
+
+        /* Tabelas */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0;
+            font-size: 15px; /* Fonte menor para tabelas */
+        }
+
+        th, td {
+            border: 1px solid #e2e8f0;
+            padding: 12px 15px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #003366;
+            color: #FFFFFF;
+            font-family: 'Poppins', sans-serif;
+            font-size: 16px;
+        }
+
+        tr:nth-child(even) {
+            background-color: #F8F9FA; /* Zebrado sutil */
+        }
+
+        /* Imagens no Corpo do Texto */
+        .body-image {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+
+        /* Rodapé da Página com Numeração */
+        .a4-page::after {
+            content: 'FIEG - GUIA GOIÁS INOVA | Pág. ' attr(data-page);
+            position: absolute;
+            bottom: 20px;
+            right: 50px;
+            font-family: 'Lato', sans-serif;
+            font-size: 12px;
+            color: #94a3b8;
+        }
+        .cover-page::after {
+            content: ''; /* Sem rodapé na capa */
+        }
+
+        /* 4. ELEMENTOS DE DESTAQUE (NOTAS, CHECKLISTS) */
+
+        /* Notas de Rodapé e Destaques */
+        .note, .highlight-box {
+            background: #F8F9FA;
+            border-left: 4px solid #FDB913; /* Destaque dourado */
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 0 4px 4px 0;
+        }
+        .note p:last-child, .highlight-box p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Checklist (Anexo A) */
+        .checklist ul {
+            list-style: none;
+            padding-left: 20px;
+        }
+        .checklist li {
+            position: relative;
+            padding-left: 35px; /* Espaço para o "box" */
+            font-size: 16px;
+            margin-bottom: 15px;
+        }
+        .checklist li::before {
+            content: '';
+            width: 20px;
+            height: 20px;
+            border: 2px solid #003366;
+            background: #fff;
+            position: absolute;
+            left: 0;
+            top: 2px;
+            border-radius: 3px;
+        }
+
+        /* Template de Memorando (Bônus) */
+        .memorando {
+            border: 1px solid #ccc;
+            background: #fafafa;
+            padding: 30px 40px;
+            margin-top: 20px;
+            font-family: 'Lato', sans-serif;
+        }
+        .memorando h4 {
+            font-family: 'Poppins', sans-serif;
+            color: #333;
+            border-bottom: 1px solid #999;
+            padding-bottom: 5px;
+            font-size: 18px;
+            text-transform: uppercase;
+        }
+        .memorando p, .memorando li {
+            font-size: 15px;
+        }
+
+        /* 5. REGRAS DE IMPRESSÃO (Para Salvar como PDF) */
+        @media print {
+            body {
+                background-color: #fff;
+                padding: 0;
+            }
+            .document-wrapper {
+                gap: 0;
+                padding: 0;
+            }
+            .a4-page {
+                box-shadow: none;
+                border-radius: 0;
+                width: 100%;
+                min-height: auto; /* Deixa o conteúdo fluir */
+                padding: 2.5cm 2cm; /* Margens de impressão */
+                page-break-after: always; /* Cada "página" vira uma página no PDF */
+            }
+            .a4-page:last-child {
+                page-break-after: auto;
+            }
+            .a4-page::after {
+                font-size: 10pt;
+                color: #777;
+            }
+            
+            /* Força a impressão de fundos */
+            .cover-overlay, th {
+                -webkit-print-color-adjust: exact;
+                color-adjust: exact;
+            }
+            .cover-overlay {
+                background-color: rgba(0, 51, 102, 0.9) !important;
+            }
+            th {
+                background-color: #003366 !important;
+                color: #FFFFFF !important;
+            }
+
+            /* Evita quebras de página ruins */
+            h2, h3 {
+                page-break-after: avoid;
+            }
+            table, .memorando, .note {
+                page-break-inside: avoid;
+            }
+
+            /* Oculta imagens decorativas para economizar tinta */
+            .body-image {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="document-wrapper">
+
+        <!-- Página 1: Capa -->
+        <div class="a4-page cover-page" style="background-image: url('https://static.vecteezy.com/system/resources/previews/022/924/743/large_2x/abstract-dark-blue-and-gold-geometric-diagonal-overlay-layer-background-luxury-style-vector.jpg');">
+            <div class="cover-overlay">
+                <p class="subtitle">GUIA GOIÁS INOVA</p>
+                <h1 style="font-size: 64px;">EDIÇÃO ESPECIAL: <br>LEI DO BEM</h1>
+                <p style="font-size: 20px; max-width: 500px;">Transformando Inovação em Vantagem Competitiva: Um Guia Prático para a Indústria Goiana</p>
+            </div>
+        </div>
+
+        <!-- Página 2: Sumário -->
+        <div class="a4-page toc-page" data-page="2">
+            <h1>Sumário</h1>
+            <div class="toc">
+                <ul>
+                    <li>
+                        <a href="#artigo-abertura">ARTIGO DE ABERTURA</a>
+                        <p>Desvendando a Lei do Bem: A Mágica de Transformar Inovação em Economia Tributária.</p>
+                    </li>
+                    <li>
+                        <a href="#guia-definitivo">O GUIA DEFINITIVO: PLANO DE AÇÃO ESTRATÉGICO</a>
+                        <p>Um mergulho profundo na implementação, governança e maximização da Lei do Bem na Indústria Goiana.</p>
+                    </li>
+                    <li>
+                        <a href="#caixa-ferramentas">CAIXA DE FERRAMENTAS DO INOVADOR</a>
+                        <p>Recursos práticos para uma implementação segura e eficaz (Checklists, FAQ e Marco Legal).</p>
+                    </li>
+                    <li>
+                        <a href="#template-bonus">TEMPLATE BÔNUS: DA TÉCNICA À ESTRATÉGIA</a>
+                        <p>Como apresentar a Lei do Bem para sua Diretoria (Memorando Estratégico).</p>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Página 3: Artigo de Abertura -->
+        <div class="a4-page" data-page="3" id="artigo-abertura">
+            <h2>ARTIGO DE ABERTURA</h2>
+            <h3>Desvendando a Lei do Bem: Um Guia Prático para Inovadores</h3>
+
+            <div class="highlight-box">
+                <h4>DESTAQUE DO EDITOR: A MORAL DA HISTÓRIA</h4>
+                <p>Uma metalúrgica em Anápolis decidiu estruturar seus projetos de P&D: sensorização de linhas, novos aços e um app de inspeção. Organizou centros de custo, separou horas de engenheiros e firmou parceria com o SENAI/GO. No fechamento do Lucro Real, excluiu 60% dos dispêndios (e chegou a 80% ao contratar mais pesquisadores), usou depreciação acelerada e reduziu 50% do IPI em equipamentos de laboratório.</p>
+                <p><strong>O resultado?</strong> Menos IRPJ/CSLL no caixa do trimestre e um orçamento anual de inovação turbinado — sem edital e sem burocracia excessiva.</p>
+            </div>
+
+            <p>A Lei do Bem é um incentivo fiscal automático: se sua empresa investe de verdade em Pesquisa e Desenvolvimento (P&D) e comprova, ela paga menos imposto no mesmo ano.</p>
+            <p>É fundamental entender o que a Lei do Bem (Lei nº 11.196/2005) <strong>NÃO</strong> é:</p>
+            <ul>
+                <li><strong>Não é financiamento:</strong> O governo não deposita dinheiro na sua conta.</li>
+                <li><strong>Não é um empréstimo:</strong> Você não precisa devolver nenhum valor no futuro.</li>
+                <li><strong>Não é subvenção:</strong> Não se trata de um edital ou programa competitivo para captar recursos.</li>
+            </ul>
+            <p>Trata-se de uma <strong>redução direta de impostos</strong> (Imposto de Renda da Pessoa Jurídica - IRPJ e Contribuição Social sobre o Lucro Líquido - CSLL) que a sua própria empresa aplica ao apurar seus resultados. O benefício é aplicado pela própria empresa na sua apuração contábil, sem depender da aprovação prévia de um projeto.</p>
+
+            <h4>1. PASSO 1: SUA EMPRESA É ELEGÍVEL? O CHECKLIST ESSENCIAL</h4>
+            <p>Antes de mergulhar nos cálculos ou na estruturação de projetos, é preciso passar por um filtro crítico. A empresa deve atender a três pré-requisitos fundamentais:</p>
+            <ol>
+                <li>Ser pessoa jurídica que apura o imposto de renda pelo regime do <strong>Lucro Real</strong>.</li>
+                <li>Possuir <strong>Regularidade Fiscal</strong> (estar em dia com as obrigações tributárias).</li>
+                <li>Realizar atividades de <strong>Pesquisa, Desenvolvimento e Inovação (PD&I)</strong>.</li>
+            </ol>
+
+            <div class="note">
+                <p><strong>NOTA DE RODAPÉ (IMPORTANTE):</strong> Empresas do Simples Nacional ou Lucro Presumido não acessam diretamente o benefício principal. Contudo, elas podem se beneficiar indiretamente ao serem contratadas para executar um projeto de P&D por uma grande empresa do Lucro Real. Crucialmente, os valores recebidos para este fim não são considerados receita tributável para a pequena empresa, desde que integralmente aplicados no projeto.</p>
+            </div>
+        </div>
+        
+        <!-- Página 4: Artigo de Abertura (cont.) -->
+        <div class="a4-page" data-page="4">
+            <h4>2. PASSO 2: O QUE A LEI CONSIDERA P&D? DESPESAS VÁLIDAS</h4>
+            <p>O coração da Lei do Bem reside na correta classificação das despesas. O foco deve ser em projetos que envolvam incerteza técnica e busquem um avanço de conhecimento, e não em melhorias de rotina.</p>
+            <p>As atividades elegíveis se enquadram nas seguintes categorias:</p>
+            <ul>
+                <li><strong>Pesquisa Básica Dirigida e Pesquisa Aplicada:</strong> Estudos para criar novos materiais, formulações químicas, rotas de processo ou algoritmos.</li>
+                <li><strong>Desenvolvimento Experimental:</strong> Construção e teste de protótipos, plantas-piloto, provas de conceito e validações em ambiente industrial.</li>
+                <li><strong>Tecnologia Industrial Básica:</strong> Atividades como metrologia, calibração, ensaios técnicos, certificações e o processo de patenteamento.</li>
+                <li><strong>Serviços de Apoio Técnico:</strong> Ações indispensáveis para manter as instalações e equipamentos de P&D funcionando.</li>
+            </ul>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>O que se qualifica</th>
+                        <th>O que NÃO se qualifica</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Desenvolvimento de protótipos e provas de conceito</td>
+                        <td>Melhorias de rotina sem incerteza técnica</td>
+                    </tr>
+                    <tr>
+                        <td>Horas da equipe de engenharia dedicada ao projeto de P&D</td>
+                        <td>Simples compra de tecnologia pronta de um fornecedor</td>
+                    </tr>
+                    <tr>
+                        <td>Contratação de ensaios no SENAI/GO ou ICT</td>
+                        <td>Manutenção corretiva de equipamentos de produção</td>
+                    </tr>
+                    <tr>
+                        <td>Materiais de consumo utilizados na criação de um piloto</td>
+                        <td>Adaptações triviais de produtos já existentes</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h4>3. PASSO 3: COMO CALCULAR O BENEFÍCIO E MELHORAR O CAIXA</h4>
+            <p>Este é o momento de transformar os investimentos em P&D em números concretos. O principal benefício é a exclusão adicional na base de cálculo do IRPJ e da CSLL.</p>
+            <p>Os percentuais de exclusão podem variar:</p>
+            <ul>
+                <li><strong>60%:</strong> É o padrão para todos os dispêndios com P&D.</li>
+                <li><strong>Até 80%:</strong> O percentual pode subir caso a empresa aumente o número de pesquisadores com dedicação exclusiva.</li>
+                <li><strong>+20% Adicionais:</strong> Um bônus caso o projeto de P&D resulte em uma patente concedida.</li>
+            </ul>
+            <p>Além da exclusão, a Lei oferece outros incentivos: Redução de 50% do IPI, Depreciação/Amortização Acelerada e Alíquota Zero de IRRF.</p>
+
+            <h4>4. PASSO 4: O PROCESSO NA PRÁTICA: DO PROJETO AO RELATÓRIO</h4>
+            <p>A Lei do Bem é de aplicação automática (auto-aplicável). A empresa não precisa de aprovação prévia, mas é obrigada a realizar um reporte posterior (ex-post).</p>
+            
+            <h4>5. PASSO 5: O DOSSIÊ PROBATÓRIO: O QUE GUARDAR PARA EVITAR RISCOS</h4>
+            <p>A organização da documentação é a sua principal garantia de segurança fiscal. Construa um dossiê para cada projeto com: Plano de Projeto, Timesheets, Notas Fiscais, Controle Patrimonial e Dossiê Técnico (provas da execução).</p>
+        </div>
+
+        <!-- Página 5: Guia Definitivo - Cap 1 -->
+        <div class="a4-page" data-page="5" id="guia-definitivo">
+            <h2>O GUIA DEFINITIVO: PLANO DE AÇÃO ESTRATÉGICO</h2>
+            <p style="text-align: center; font-size: 18px; color: #475569; margin-top: -20px; margin-bottom: 30px;">Implementação e Maximização da Lei do Bem na Indústria Goiana</p>
+
+            <img src="https://cdn.mos.cms.futurecdn.net/v2/t:0,l:0,cw:2167,ch:1219,q:80,w:2167/AWoHwBfmA3pxavPqNquRwc.jpg" alt="Horizonte de Goiânia com foco em indústria" class="body-image">
+
+            <h3>CAPÍTULO 1: FUNDAMENTOS ESTRATÉGICOS: A LEI DO BEM COMO VANTAGEM COMPETITIVA</h3>
+            
+            <h4>1.1 O que é a Lei do Bem e como funciona o mecanismo?</h4>
+            <p>Formalmente conhecida como Capítulo III da Lei nº 11.196/2005, a Lei do Bem concede um conjunto de incentivos fiscais para empresas que realizam Pesquisa, Desenvolvimento e Inovação (PD&I) no Brasil.</p>
+            <p>Os Quatro Pilares Principais do Benefício:</p>
+            <ol>
+                <li><strong>Exclusão Adicional:</strong> Permite deduzir um percentual extra (padrão de 60%, podendo chegar a 80%) dos dispêndios com P&D da base de cálculo do IRPJ e da CSLL.</li>
+                <li><strong>Redução de IPI:</strong> Concede uma redução de 50% no IPI na compra de máquinas e equipamentos novos, destinados exclusivamente às atividades de P&D.</li>
+                <li><strong>Depreciação e Amortização Aceleradas:</strong> Permite a depreciação integral, no próprio ano da aquisição, de bens novos do ativo imobilizado destinados à P&D.</li>
+                <li><strong>IRRF em Remessas:</strong> Garante alíquota zero de IRRF sobre remessas ao exterior para registro e manutenção de marcas, patentes e cultivares.</li>
+            </ol>
+
+            <h4>1.2 Critérios de Elegibilidade: Quem pode se beneficiar?</h4>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Requisitos Obrigatórios</th>
+                        <th>Descrição</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Regime Tributário</td>
+                        <td>A empresa deve ser tributada pelo regime do Lucro Real.</td>
+                    </tr>
+                    <tr>
+                        <td>Atividade de PD&I</td>
+                        <td>É mandatório que a empresa execute atividades de PD&I no território brasileiro.</td>
+                    </tr>
+                    <tr>
+                        <td>Regularidade Fiscal</td>
+                        <td>A empresa precisa estar em situação de regularidade fiscal.</td>
+                    </tr>
+                    <tr>
+                        <td>Controle e Risco</td>
+                        <td>A empresa beneficiária deve deter o risco, a gestão e o controle sobre os resultados dos projetos.</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <h4>1.3 O Cenário em Goiás</h4>
+            <p>O ecossistema industrial de Goiás já demonstra uma adesão relevante à Lei do Bem. Segundo o relatório mais recente do MCTI (Dez/2023), o estado contou com <strong>58 empresas participantes</strong> do programa no ano de 2022. Os setores de maior destaque foram os de mecânica/transporte, eletroeletrônico e software.</p>
+        </div>
+
+        <!-- Página 6: Guia Definitivo - Cap 2 -->
+        <div class="a4-page" data-page="6">
+            <h3>CAPÍTULO 2: ESTRUTURA DE GOVERNANÇA E CONFORMIDADE JURÍDICA</h3>
+            <p>Uma governança interna dedicada à Lei do Bem é o que diferencia uma apropriação de benefício reativa e arriscada de uma gestão estratégica e segura.</p>
+
+            <h4>2.1 Integração Interdepartamental: O Tripé P&D, Fiscal e Contábil</h4>
+            <p>O sucesso na aplicação da Lei do Bem depende da sinergia entre três áreas-chave:</p>
+            <ul>
+                <li><strong>Equipe de P&D (Engenharia, Qualidade):</strong> É o coração técnico. Responsável por identificar a incerteza técnica, planejar as etapas experimentais, executar os testes e gerar as evidências (relatórios, protótipos, etc.).</li>
+                <li><strong>Equipe Fiscal/Contábil:</strong> Atua como guardião da conformidade. Responsável por garantir a correta segregação contábil (centros de custo), apurar o benefício no e-LALUR/e-LACS e seguir a IN RFB nº 1.187/2011.</li>
+                <li><strong>Gestão (Diretoria):</strong> Exerce o papel estratégico. Compete à gestão definir uma política interna de P&D, alocar os recursos e realizar a curadoria do portfólio de projetos.</li>
+            </ul>
+            
+            <img src="https://static.vecteezy.com/system/resources/previews/067/458/040/large_2x/a-diverse-team-collaborates-in-a-modern-office-meeting-room-discussing-ideas-around-a-large-table-during-a-business-presentation-photo.jpg" alt="Equipe multidisciplinar em reunião" class="body-image">
+
+            <h4>2.2 O Marco Legal e os Prazos Essenciais</h4>
+            <p>A operação é regida por um conjunto de normativos que devem ser de conhecimento das equipes.</p>
+            <table>
+                <thead>
+                    <tr><th>Normativo</th><th>Função Principal</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Lei nº 11.196/2005</td><td>Institui os incentivos fiscais (arts. 17 a 26).</td></tr>
+                    <tr><td>Decreto nº 5.798/2006</td><td>Regulamenta a Lei, detalhando as definições de P, D & I.</td></tr>
+                    <tr><td>IN RFB nº 1.187/2011</td><td>Estabelece os procedimentos e controles contábeis e fiscais.</td></tr>
+                    <tr><td>Portarias MCTI</td><td>Definem as regras para o envio do FORMP&D e processos de contestação.</td></tr>
+                </tbody>
+            </table>
+            <div class="note">
+                <p><strong>FOCO NO PRAZO:</strong> O envio do FORMP&D tem como prazo padrão o dia 31 de agosto do ano seguinte. Contudo, é preciso vigilância, pois o MCTI pode publicar alterações. (Ex: O prazo do ano-base 2024 foi prorrogado para 30 de setembro de 2025).</p>
+            </div>
+            
+            <h4>2.3 Retenção de Documentos: Construindo a Trilha de Auditoria</h4>
+            <p>Manter um dossiê probatório robusto é fundamental. A legislação exige a guarda de todas as evidências por no mínimo 5 anos. Como boa prática de governança, recomenda-se a retenção por 10 anos.</p>
+        </div>
+
+        <!-- Página 7: Guia Definitivo - Cap 3 -->
+        <div class="a4-page" data-page="7">
+            <h3>CAPÍTULO 3: MAPEAMENTO E CLASSIFICAÇÃO DE PROJETOS ELEGÍVEIS</h3>
+            <p>Um dos maiores desafios é diferenciar a verdadeira inovação tecnológica (caracterizada pela incerteza técnica) de melhorias operacionais de rotina. Um projeto elegível busca solucionar um problema para o qual não existe uma solução pronta, exigindo experimentação.</p>
+
+            <h4>3.1 Definindo P, D & I para a Indústria</h4>
+            <p>As atividades elegíveis se enquadram em quatro categorias principais:</p>
+            <ul>
+                <li><strong>Pesquisa (Básica Dirigida e Aplicada):</strong> Estudos para o desenvolvimento de novas formulações químicas em uma indústria farmacêutica ou a pesquisa de novos materiais em uma metalúrgica.</li>
+                <li><strong>Desenvolvimento Experimental:</strong> Construção de protótipos de uma nova máquina agrícola, implementação de uma planta piloto em uma indústria de alimentos ou testes de um novo software embarcado.</li>
+                <li><strong>Tecnologia Industrial Básica:</strong> Serviços de metrologia e ensaios de conformidade realizados no SENAI/GO, certificações de produto e o processo de patenteamento.</li>
+                <li><strong>Serviços de Apoio Técnico:</strong> Custos com a manutenção especializada do laboratório de P&D e a capacitação técnica da equipe de pesquisadores.</li>
+            </ul>
+
+            <div class="highlight-box">
+                <h4>AS DEFINIÇÕES OFICIAIS (DECRETO Nº 5.798/2006)</h4>
+                <p>Para evitar dúvidas, o governo define P&D da seguinte forma:</p>
+                <ul>
+                    <li><strong>Pesquisa Básica Dirigida:</strong> Trabalhos para adquirir novos conhecimentos sobre fenômenos, com vistas ao desenvolvimento de produtos, processos ou sistemas inovadores.</li>
+                    <li><strong>Pesquisa Aplicada:</strong> Investigação original para adquirir novos conhecimentos, visando desenvolver ou aprimorar produtos, processos e sistemas específicos.</li>
+                    <li><strong>Desenvolvimento Experimental:</strong> Trabalhos sistemáticos baseados em conhecimentos pré-existentes, visando comprovar a viabilidade técnica ou funcional de novos produtos, processos ou serviços (ex: prototipagem, planta piloto).</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Página 8: Guia Definitivo - Cap 3 (cont.) -->
+        <div class="a4-page" data-page="8">
+            <h4>3.2 Exemplos Práticos por Setor Industrial em Goiás</h4>
+            
+            <h4>Alimentos e Bebidas:</h4>
+            <ul>
+                <li>Desenvolvimento de novos processos para aumentar o shelf-life (vida de prateleira).</li>
+                <li>Pesquisa de embalagens inteligentes que monitoram a qualidade.</li>
+                <li>Reformulação de produtos para redução de sódio e açúcar sem perda sensorial.</li>
+            </ul>
+            
+            <h4>Fármacos/Biotecnologia:</h4>
+            <ul>
+                <li>Desenvolvimento de novas rotas sintéticas para produção de IFAs.</li>
+                <li>Pesquisa e desenvolvimento de bioinsumos para o agronegócio.</li>
+                <li>Validação de metodologias pré-clínicas e estudos de CM&C.</li>
+            </ul>
+
+            <h4>Mecânica/Transporte:</h4>
+            <ul>
+                <li>Desenvolvimento de novos componentes automotivos com materiais mais leves.</li>
+                <li>Aplicação de manufatura aditiva (impressão 3D) para protótipos funcionais.</li>
+                <li>Desenvolvimento de sistemas de monitoramento da condição de máquinas.</li>
+            </ul>
+            
+            <h4>Eletroeletrônico/Software:</h4>
+            <ul>
+                <li>Desenvolvimento de firmware embarcado para novos equipamentos.</li>
+                <li>Aplicação de visão computacional para automação da inspeção de qualidade.</li>
+                <li>Criação de algoritmos de IA para manutenção preditiva em linhas de produção.</li>
+            </ul>
+
+            <img src="https://images.stockcake.com/public/b/f/2/bf24a180-8c29-4c80-bfae-28b9a1012ab6_large/automated-factory-line-stockcake.jpg" alt="Linha de produção automatizada" class="body-image">
+        </div>
+
+        <!-- Página 9: Guia Definitivo - Cap 4 -->
+        <div class="a4-page" data-page="9">
+            <h3>CAPÍTULO 4: O CICLO DE VIDA DO PROJETO: DA CONCEPÇÃO AO BENEFÍCIO FISCAL</h3>
+            <p>Este é o roteiro operacional para transformar P&D em economia tributária. O rigor em cada etapa garante a segurança jurídica e a auditabilidade do processo.</p>
+
+            <h4>4.1 Fase 1: Planejamento e Documentação Técnica</h4>
+            <p>No início de cada projeto, é essencial criar documentos que formalizem seus objetivos e comprovem sua natureza inovadora: Plano de Projeto, Controle de Recursos Humanos (Timesheets) e Formalização de Parcerias.</p>
+
+            <div class="highlight-box">
+                <h4>O CORAÇÃO DO RELATÓRIO TÉCNICO (PARA O MCTI)</h4>
+                <p>A sua documentação precisa responder a três perguntas-chave que o MCTI analisará:</p>
+                <ol>
+                    <li><strong>Qual é o Elemento Inovador?</strong> Descreva o progresso científico ou tecnológico. O que é realmente novo?</li>
+                    <li><strong>Qual é a Barreira ou Desafio Tecnológico?</strong> Este é o ponto crucial. Qual é o problema técnico que exigiu experimentação?</li>
+                    <li><strong>Qual a Metodologia Usada?</strong> Descreva os testes, ensaios, simulações e procedimentos científicos que você usou.</li>
+                </ol>
+            </div>
+
+            <h4>4.2 Fase 2: Controle de Dispêndios e Segregação Contábil</h4>
+            <p>É fundamental isolar os gastos de P&D das despesas rotineiras. A melhor prática é a criação de <strong>centros de custo específicos</strong> para cada projeto no sistema contábil. Todos os dispêndios (materiais, serviços, ativos) devem ser meticulosamente rastreados.</p>
+            
+            <h4>4.3 Fase 3: Cálculo e Simulação do Impacto Fiscal</h4>
+            <p>O cálculo do benefício pode ser entendido em três passos:</p>
+            <ol>
+                <li><strong>Apurar os Dispêndios:</strong> Some todos os gastos elegíveis alocados nos centros de custo.</li>
+                <li><strong>Aplicar a Exclusão Adicional:</strong> Sobre o total, aplique o percentual (60% a 80%).</li>
+                <li><strong>Calcular a Economia Efetiva:</strong> Multiplique a dedução adicional pela alíquota de IRPJ e CSLL (34%).</li>
+            </ol>
+            <div class="note">
+                <p><strong>NOTA DE PLANEJAMENTO:</strong> A exclusão adicional é limitada pelo lucro real. Como regra geral, qualquer excesso de benefício não pode ser transferido para períodos futuros.</p>
+            </div>
+        </div>
+
+        <!-- Página 10: Guia Definitivo - Cap 5 e 6 -->
+        <div class="a4-page" data-page="10">
+            <h3>CAPÍTULO 5: POTENCIALIZANDO RESULTADOS COM O ECOSSISTEMA DE INOVAÇÃO DE GOIÁS</h3>
+            <p>O ecossistema local deve ser visto como um acelerador estratégico. Engajar parceiros como o SENAI, as unidades EMBRAPII e a FAPEG pode reduzir o risco técnico e acelerar o desenvolvimento.</p>
+            
+            <h4>5.1 Parceiros Estratégicos e Suas Competências</h4>
+            <ul>
+                <li><strong>SENAI/GO (STI):</strong> Braço tecnológico para ensaios, metrologia e calibração.</li>
+                <li><strong>Unidade EMBRAPII IFG:</strong> Focada em Tecnologias Energéticas Industriais.</li>
+                <li><strong>CEIA/UFG (Unidade EMBRAPII):</strong> Centro de Excelência em Inteligência Artificial (IoT, Indústria 4.0).</li>
+                <li><strong>FAPEG:</strong> Oferece cofinanciamento através de editais e bolsas.</li>
+            </ul>
+
+            <div class="highlight-box">
+                <h4>REGRAS DE OURO EM PARCERIAS</h4>
+                <p><strong>1. Gestão e Risco:</strong> A sua empresa (beneficiária) deve sempre manter a responsabilidade, o risco, a gestão e o controle sobre os resultados do projeto.</p>
+                <p><strong>2. Vedação ao Duplo Benefício:</strong> A parte do projeto que recebe subvenção econômica direta (FAPEG, EMBRAPII, etc.) não pode entrar na base de cálculo da Lei do Bem. Apenas os dispêndios com recursos próprios são elegíveis.</p>
+            </div>
+
+            <h3>CAPÍTULO 6: PLANO DE IMPLEMENTAÇÃO PRÁTICO EM 90 DIAS</h3>
+            <p>Este roteiro funciona como um plano de início rápido para estruturar seu primeiro ciclo de aproveitamento.</p>
+            <table>
+                <thead>
+                    <tr><th>Período</th><th>Ações-Chave</th></tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Semanas 1-2</td>
+                        <td>Diagnóstico interno para identificar projetos com potencial de elegibilidade.</td>
+                    </tr>
+                    <tr>
+                        <td>Semanas 3-4</td>
+                        <td>Desenhar formalmente os projetos (definindo incerteza técnica). Criar centros de custo e modelo de timesheet.</td>
+                    </tr>
+                    <tr>
+                        <td>Mês 2</td>
+                        <td>Formalizar contratos técnicos com parceiros (SENAI, ICTs), se aplicável.</td>
+                    </tr>
+                    <tr>
+                        <td>Mês 3</td>
+                        <td>Iniciar a execução formal dos projetos, começando a coleta de evidências e a primeira simulação do impacto fiscal.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Página 11: Caixa de Ferramentas - Anexos A e B -->
+        <div class="a4-page" data-page="11" id="caixa-ferramentas">
+            <h2>CAIXA DE FERRAMENTAS DO INOVADOR</h2>
+            <p style="text-align: center; font-size: 18px; color: #475569; margin-top: -20px; margin-bottom: 30px;">Anexos Práticos para uma Gestão Segura</p>
+
+            <h3>ANEXO A: CHECKLIST ESSENCIAL DE CONFORMIDADE</h3>
+            <p>Use este checklist para garantir uma base à prova de auditoria.</p>
+            <div class="checklist">
+                <ul>
+                    <li>Projetos definidos com clara incerteza técnica, objetivos e cronograma.</li>
+                    <li>Timesheets (planilhas de horas) por projeto implementados e em uso pela equipe de P&D.</li>
+                    <li>Centro de custo específico para P&D criado no sistema contábil.</li>
+                    <li>Contratos técnicos com terceiros (ICTs, universidades) devidamente formalizados.</li>
+                    <li>Dossiê probatório organizado (notas fiscais, laudos, relatórios, atas, fotos).</li>
+                    <li>Política interna de P&D documentada e aprovada pela gestão.</li>
+                </ul>
+            </div>
+
+            <h3>ANEXO B: PERGUNTAS FREQUENTES (FAQ) - EDIÇÃO EXPANDIDA</h3>
+            <p><strong>P: Precisa de aprovação prévia do MCTI?</strong><br>
+               R: Não. A Lei do Bem é de aplicação automática. A análise do MCTI, via FORMP&D, ocorre posteriormente (ex-post).</p>
+            
+            <p><strong>P: Como provar o P&D?</strong><br>
+               R: Através de uma combinação robusta de evidências técnicas (planos de projeto, protótipos, relatórios) e contábeis (centros de custo segregados, NFs, controle de horas).</p>
+            
+            <p><strong>P: E se o MCTI glosar o projeto?</strong><br>
+               R: Caso o parecer seja desfavorável, a empresa tem 30 dias para apresentar uma contestação (Pedido de Reconsideração) pelo próprio sistema FORMP&D, anexando documentos e argumentos.</p>
+            
+            <p><strong>P: Pequenas empresas (Simples/Presumido) estão totalmente fora?</strong><br>
+               R: Do benefício principal de IRPJ/CSLL, sim. No entanto, podem se beneficiar indiretamente ao serem contratadas por uma empresa do Lucro Real para executar P&D.</p>
+        </div>
+
+        <!-- Página 12: Caixa de Ferramentas - Anexos B (cont.) e C -->
+        <div class="a4-page" data-page="12">
+            <h3>ANEXO B: PERGUNTAS FREQUENTES (Cont.)</h3>
+
+            <p><strong>P: Posso acumular a Lei do Bem com outros incentivos (ex: Rota 2030, Lei de Informática, EMBRAPII)?</strong><br>
+               R: Sim, mas a regra de ouro é: não se pode usar a mesma despesa para dois incentivos federais distintos. A parcela do projeto coberta por subvenção (FINEP, EMBRAPII) não pode entrar na base de cálculo da Lei do Bem.</p>
+
+            <p><strong>P: Qual a diferença entre Engenharia de Rotina e P&D?</strong><br>
+               R: Esta é a dúvida mais comum. A engenharia de rotina aplica conhecimentos já existentes para fazer melhorias corriqueiras. O P&D elegível enfrenta uma <strong>incerteza técnica</strong>, ou seja, um problema cuja solução não é óbvia e exige experimentação para validar uma hipótese.</p>
+
+            <p><strong>P: Projetos de 'nacionalização' ou 'tropicalização' são elegíveis?</strong><br>
+               R: Depende. A simples nacionalização (trocar um fornecedor) não é P&D. Contudo, se para "tropicalizar" o produto for necessário redesenvolver componentes ou superar desafios técnicos que exijam experimentação, essas atividades de adaptação podem ser elegíveis.</p>
+            
+            <p><strong>P: Como declarar projetos plurianuais (de longa duração)?</strong><br>
+               R: O FORMP&D é anual. Para projetos que duram vários anos, você deve reportar apenas os dispêndios e avanços técnicos ocorridos naquele ano-base.</p>
+
+            <p><strong>P: Posso terceirizar P&D e ainda usar a Lei?</strong><br>
+               R: Sim, com regras claras. A lei permite a contratação com Universidades, ICTs, inventores independentes, Micro e Pequenas Empresas. O ponto crucial é que a sua empresa (contratante) deve reter a responsabilidade, o risco e a gestão dos resultados.</p>
+
+            <h3>ANEXO C: MARCO LEGAL DE REFERÊNCIA - ATUALIZADO</h3>
+            <ul>
+                <li><strong>Lei nº 11.196/2005 (Capítulo III, artigos 17 a 26):</strong> A "Lei do Bem", que institui os incentivos.</li>
+                <li><strong>Decreto nº 5.798/2006:</strong> Regulamenta a lei, fornecendo definições e regras de aplicação.</li>
+                <li><strong>Instrução Normativa RFB nº 1.187/2011:</strong> Dispõe sobre os procedimentos de controle fiscal e contábil.</li>
+                <li><strong>Lei nº 10.973/2004 (e Lei nº 13.243/2016):</strong> O "Marco Legal da Inovação", que define conceitos-chave.</li>
+                <li><strong>Portarias do MCTI:</strong> Normativos que regem o preenchimento e envio do FORMP&D.</li>
+            </ul>
+        </div>
+
+        <!-- Página 13: Template Bônus -->
+        <div class="a4-page" data-page="13" id="template-bonus">
+            <h2>TEMPLATE BÔNUS: DA TÉCNICA À ESTRATÉGIA</h2>
+            <h3>Comunicando o Valor: Memorando para a Diretoria</h3>
+            <p>Use este modelo como ponto de partida para "vender" o projeto internamente, focando nos benefícios estratégicos e financeiros.</p>
+
+            <div class="memorando">
+                <h4>Memorando</h4>
+                <p>
+                    <strong>PARA:</strong> Conselho de Administração e Diretoria Executiva<br>
+                    <strong>DE:</strong> Diretoria de Inovação e Tecnologia<br>
+                    <strong>DATA:</strong> 11 de novembro de 2025<br>
+                    <strong>ASSUNTO:</strong> Análise Estratégica da Lei do Bem (Lei nº 11.196/2005) como Ferramenta de Alavagem Financeira para Projetos de P&D&I
+                </p>
+                <hr style="border: 0; border-top: 1px solid #ccc; margin: 20px 0;">
+
+                <h4>1. Relevância Estratégica: O Que É a Lei do Bem e Por Que Importa Agora</h4>
+                <p>Este memorando apresenta a Lei do Bem não como uma complexidade fiscal, mas como um mecanismo estratégico de incentivo automático à inovação. Seu propósito é reduzir a carga tributária corrente de empresas que investem em P&D&I, transformando dispêndios essenciais em economia fiscal imediata.</p>
+                <p>Diferente de editais, seu caráter é declaratório: a empresa aplica o benefício diretamente na apuração fiscal, sem aprovação prévia. Isso se traduz em agilidade e previsibilidade.</p>
+
+                <h4>2. Análise do Impacto Financeiro Potencial</h4>
+                <p>Os benefícios se convertem em otimização do fluxo de caixa no mesmo exercício fiscal.</p>
+                <ul>
+                    <li><strong>Redução Direta de IRPJ e CSLL:</strong> O mecanismo central é a "exclusão adicional" de, no mínimo, 60% sobre os dispêndios. (Ex: Um investimento de R$ 1 milhão em P&D gera uma dedução adicional de R$ 600 mil, resultando em uma economia de caixa direta de aprox. R$ 204 mil (34% sobre R$ 600k)).</li>
+                    <li><strong>Redução de 50% do IPI:</strong> Na aquisição de equipamentos de P&D.</li>
+                    <li><strong>Aceleração de Depreciação e Amortização:</strong> Permite a dedução integral de ativos no ano da aquisição.</li>
+                </ul>
+                <p>O impacto é realizado "na própria apuração do IRPJ/CSLL (trimestral ou anual)", significando uma redução efetiva do tributo a pagar no curto prazo.</p>
+            </div>
+        </div>
+
+        <!-- Página 14: Template Bônus (cont.) -->
+        <div class="a4-page" data-page="14">
+            <div class="memorando">
+                <h4>3. Requisitos de Elegibilidade e Processo de Governança</h4>
+                <p>Para capturar estes benefícios, os requisitos são claros:</p>
+                <ul>
+                    <li><strong>Regime Tributário:</strong> Exclusivo para Lucro Real.</li>
+                    <li><strong>Regularidade Fiscal:</strong> Obrigatória.</li>
+                    <li><strong>Natureza do Gasto:</strong> Foco em P&D&I com incerteza técnica.</li>
+                </ul>
+                <p>A governança envolve uma análise técnica a posteriori pelo MCTI (via FORMP&D, enviado até 31/08 do ano seguinte) e fiscalização contábil pela Receita Federal. A retenção de documentos por 5 anos é mandatória.</p>
+                
+                <h4>4. Implicações Estratégicas para o Orçamento e Portfólio de Inovação</h4>
+                <p>A Lei do Bem é um catalisador para um ciclo virtuoso de inovação autofinanciada. Ao reduzir o custo efetivo dos projetos, ela libera capital que pode ser imediatamente reinvestido.</p>
+                <p>Isso atua como um mitigador do risco financeiro, permitindo que nosso portfólio de inovação seja mais balanceado, incluindo apostas mais audaciosas. Podemos potencializar isso com o ecossistema local (SENAI/GO, Unidades EMBRAPII no IFG e UFG/CEIA, FAPEG).</p>
+
+                <h4>5. Recomendação e Próximos Passos (Plano de Ação de 90 Dias)</h4>
+                <p>Recomendamos a implementação imediata de um projeto-piloto para estruturar o aproveitamento dos incentivos, capitalizando investimentos já em curso.</p>
+                <ol>
+                    <li><strong>Semanas 1-4:</strong> Diagnóstico e Estruturação. Mapear projetos elegíveis, identificar lacunas e implementar controles (Centros de Custo e Timesheets).</li>
+                    <li><strong>Mês 2:</strong> Formalização e Parcerias. Estruturar contratos técnicos e definir KPIs.</li>
+                    <li><strong>Mês 3:</strong> Execução e Simulação. Iniciar a execução com a devida geração da trilha de auditoria e realizar a primeira simulação do impacto fiscal.</li>
+                </ol>
+                <p>A adoção da Lei do Bem não é uma otimização fiscal; é um imperativo estratégico. A inação acarreta um custo de oportunidade direto: pagar mais impostos que nossos concorrentes que já utilizam esta ferramenta para fortalecer sua competitividade.</p>
+            </div>
+        </div>
+
+        <!-- Página Final: Contato -->
+        <div class="a4-page" data-page="15" style="display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;">
+            <p style="font-weight: 700; color: #FDB913; font-size: 24px;">GUIA GOIÁS INOVA</p>
+            <h2 style="font-size: 60px; border-bottom: none; margin-top: 10px;">Dúvidas?</h2>
+            <p style="font-size: 22px; color: #333; max-width: 400px;">Uma publicação da FIEG - Federação das Indústrias do Estado de Goiás.</p>
+            <div style="color: #003366; font-size: 24px; font-weight: 700; margin-top: 40px; font-family: 'Poppins', sans-serif;">
+                www.fieg.com.br
+            </div>
+        </div>
+
+    </div>
+</body>
+</html>
